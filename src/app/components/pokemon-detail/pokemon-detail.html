@@ -1,0 +1,30 @@
+<a routerLink="/" class="back-link">← Retour</a>
+
+@if (loading()) {
+  <p class="status">Chargement...</p>
+} @else if (error()) {
+  <p class="status error">Erreur lors du chargement du Pokémon.</p>
+} @else if (pokemon(); as p) {
+  <div class="detail">
+    <img [src]="p.sprites.front_default" [alt]="p.name" />
+    <h2>{{ p.name }}</h2>
+    <p class="pokemon-id">N° {{ p.id.toString().padStart(3, '0') }}</p>
+
+    <div class="types">
+      @for (t of p.types; track t.type.name) {
+        <span class="badge">{{ t.type.name }}</span>
+      }
+    </div>
+
+    <h3>Statistiques de base</h3>
+    @for (s of p.stats; track s.stat.name) {
+      <div class="stat-row">
+        <span class="stat-name">{{ s.stat.name }}</span>
+        <div class="stat-bar-bg">
+          <div class="stat-bar-fill" [style.width.%]="(s.base_stat / 255) * 100"></div>
+        </div>
+        <span class="stat-value">{{ s.base_stat }}</span>
+      </div>
+    }
+  </div>
+}

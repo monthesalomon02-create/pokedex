@@ -1,0 +1,19 @@
+<div class="search-bar">
+  <input
+    type="text"
+    placeholder="Rechercher un Pokémon..."
+    (input)="onSearchInput($any($event.target).value)"
+  />
+</div>
+
+@if (loading()) {
+  <p class="status">Chargement...</p>
+} @else if (error()) {
+  <p class="status error">Erreur lors du chargement des Pokémon.</p>
+} @else {
+  <div class="grid">
+    @for (pokemon of filteredList(); track pokemon.id) {
+      <app-pokemon-card [pokemon]="pokemon"></app-pokemon-card>
+    }
+  </div>
+}

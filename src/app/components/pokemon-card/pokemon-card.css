@@ -1,0 +1,32 @@
+.card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  background: #fff;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.id {
+  color: #888;
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0;
+}
+
+.name {
+  text-transform: capitalize;
+  font-weight: bold;
+  margin: 0.25rem 0 0;
+}
